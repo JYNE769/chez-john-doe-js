@@ -8,23 +8,69 @@ import { verifier, bilan } from "../outils/verifier.js";
 // Renvoie une fonction qui renvoie depart + 1, puis depart + 2, etc.
 function creerGenerateurDeNumeros(depart) {
   // À compléter
+ return () => {
+    depart += 1;
+    return depart;
+  };
 }
 
 // ---------- Étape 2 : la fabrique de remises ----------
 // Renvoie une fonction (prix) => prix remisé, arrondi à l'entier (Math.round)
 function creerRemise(pourcentage) {
   // À compléter
+  return (prix) => {
+    return Math.round(prix - (prix * pourcentage) / 100);
+  };
 }
 
 // ---------- Étape 3 : le panier aux données privées ----------
 // Renvoie un objet { ajouter, retirer, total, contenu } (voir le tableau du support)
 function creerPanier() {
   // À compléter
+  let panier = [];
+
+  return {
+    ajouter(platId, quantite) {
+      const article = panier.find((val) => val.platId === platId);
+      if (article) {
+        article.quantite += quantite;
+      } else {
+        panier.push({ platId, quantite });
+      }
+    },
+
+    retirer(platId) {
+      panier = panier.filter((val) => val.platId !== platId);
+    },
+
+    total(carte) {
+      return panier.reduce((acc, val) => {
+        const plat = carte.find((plat) => plat.id === val.platId);
+        return acc + (plat.prix * val.quantite)
+      }, 0)
+    },
+
+    contenu() {
+      return panier.map((val) => val);
+    },
+  };
+  
 }
 
 // ---------- Étape 4 (pour aller plus loin) : une seule fois ----------
 function uneSeuleFois(fonction) {
   // À compléter
+  let appelerUneFois = false;
+  let res;
+
+  return (id) => {
+    if (!appelerUneFois) {
+      res = fonction(id);
+      appelerUneFois = true;
+    }
+
+    return res;
+  };
 }
 
 // ---------- Vérifications : ne pas modifier ----------
