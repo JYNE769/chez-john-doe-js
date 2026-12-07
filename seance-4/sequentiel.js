@@ -8,12 +8,20 @@ import { verifier, bilan } from "../outils/verifier.js";
 
 // 1. Une requête APRÈS l'autre (for…of + await). Renvoie [{ platId, quantite }, …]
 async function stocksSequentiels(liste) {
-  // À compléter
+  let stock = []
+  for ( const plat of liste){
+    const table = await obtenirJSON(`${API}/stock/${plat.id}`); 
+    stock.push(table)
+  }
+  
+  return stock
 }
 
 // 3. Toutes les requêtes EN MÊME TEMPS (map + Promise.all)
 async function stocksConcurrents(liste) {
-  // À compléter
+  const promesses = liste.map((list) => obtenirJSON(`${API}/stock/${list.id}`)); 
+  const stocks = await Promise.all(promesses); 
+  return stocks
 }
 
 // ---------- Exécution : ne pas modifier ----------
