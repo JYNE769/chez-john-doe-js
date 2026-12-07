@@ -6,31 +6,56 @@ const API = "http://localhost:3000/api";
 
 // ---------- Étape 3 : une erreur HTTP qui garde son statut ----------
 class ErreurHttp extends Error {
-  constructor(statut, message, details = []) {
+   constructor(statut, message, details = []) {
     super(message);
     this.name = "ErreurHttp";
-    // À compléter : gardez statut et details dans this
+    this.statut = statut;
+    this.details = details;
   }
 }
 
 // ---------- Étape 2 : fetch + vérification de reponse.ok ----------
 async function obtenirJSON(url, options) {
-  // À compléter
+  const reponse = await fetch(url, options);
+  if (!reponse.ok) {
+    const corps = await reponse.json().catch(() => null);
+    throw new ErreurHttp(reponse.status, corps?.erreur ?? `Erreur HTTP ${reponse.status}`, corps?.details);
+  }
+  return reponse.json();
 }
 
 // ---------- Étape 1 : la carte ----------
 async function lireCarte() {
-  // À compléter
+  const reponse = await fetch(API + "/plats")
+  return reponse.json()
+
 }
 
 // ---------- Étape 3 : un message clair pour chaque erreur ----------
 function messagePourUtilisateur(erreur) {
-  // À compléter
+  if (erreur.status === 404) return "Plat introuvable";
+
+  if (erreur.status >= 500) {
+    return "Le service a un problème, réessayez plus tard";
+  }
+
+  if (erreur.name === "SyntaxError") {
+    return "Réponse illisible du serveur";
+  }
+
+  if (erreur.name === "TypeError") {
+    return "Impossible de joindre le serveur";
+  }
 }
 
 // ---------- Étape 4 : envoyer une commande en POST ----------
 async function passerCommande(client, lignes) {
-  // À compléter
+  const reponse = await fetch("http://localhost:3000/api/commandes", { 
+  method: "POST", 
+  headers: { "Content-Type": "application/json" }, 
+  body: JSON.stringify({ client, lignes}), 
+  });
+  return reponse
 }
 
 // ---------- Exécution : ne pas modifier ----------
