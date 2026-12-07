@@ -25,39 +25,47 @@ function ajouterAuPanierMauvais(panier, ligne) {
 
 // 3.
 function ajouterAuPanier(panier, ligne) {
-  // À compléter
+  const nouveauPanier = [...panier, ligne]
+  return nouveauPanier
 }
 
 // 4.
 function retirerDuPanier(panier, platId) {
-  // À compléter
+  const reste = panier.filter((p) => p.platId !== platId)
+  return reste
 }
 
 // 5.
 function changerQuantite(panier, platId, quantite) {
-  // À compléter
+  const nouveauPanier = panier.map((l) => l.platId === platId ? {...l, quantite: quantite } : l)
+  return nouveauPanier
 }
 
 // 6. Du plus grand au plus petit
 function trierParQuantite(panier) {
-  // À compléter
+  const nouveauPanier = [...panier].sort().reverse()
+  return nouveauPanier
 }
 
 // ---------- Étape 3 : commandes et carte ----------
 
 // 7.
 function changerStatut(liste, id, statut) {
-  // À compléter
+  const nouveauPanier = liste.map((p) => (p.id === id? {...p, statut} : p))
+  return nouveauPanier
 }
 
 // 8. Prix augmentés de « pourcentage » %, arrondis (Math.round)
 function augmenterLesPrix(liste, pourcentage) {
-  // À compléter
+  const nouveauPanier = liste.map((p) => ({...p, prix: p.prix + Math.round((p.prix * pourcentage) / 100)}))
+  return nouveauPanier
 }
 
 // 9. Nouveau quartier dans commande.adresse
 function demenager(commande, quartier) {
-  // À compléter
+  const nouveauPanier = structuredClone(commande)
+  nouveauPanier.adresse.quartier = quartier
+  return nouveauPanier
 }
 
 // ---------- Vérifications : ne pas modifier ----------

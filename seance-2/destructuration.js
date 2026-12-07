@@ -7,46 +7,61 @@ import { verifier, bilan } from "../outils/verifier.js";
 // 1. "Commande 101 – Koffi (Cocody)" — destructurez dans les paramètres
 function resumerCommande(commande) {
   // À compléter
+  let {id, client, adresse } = commande
+  return `Commande ${id} – ${client} (${adresse.quartier})`
 }
 
 // 2. categorie vaut "plat" et disponible vaut true par défaut
-function creerPlat({ nom, prix, categorie, disponible }) {
+function creerPlat({ nom, prix, categorie = "plat", disponible = true }) {
   // À compléter
+  return {nom, prix, categorie , disponible }
 }
 
 // 3. Une copie du plat sans la propriété id
 function sansIdentifiant(plat) {
   // À compléter
+  const { id, ...reste} = plat
+  return reste
 }
 
 // 4. { premier, reste }
 function premierEtLeReste(liste) {
   // À compléter
+  const [premier, ...reste] = liste;
+  return {premier , reste};
+  
 }
 
 // 5. [a, b] devient [b, a]
 function echanger(paire) {
   // À compléter
+  let [a, b] = paire;
+  [b, a] = [a, b]
+  return [a, b];
 }
 
 // 6. La somme de tous les arguments
 function total(...prix) {
   // À compléter
+  return prix.reduce((total, val) => total + val, 0)
 }
 
 // 7. Les réglages par défaut, remplacés par les choix du client
 function fusionnerReglages(choix) {
   // À compléter
+  return {livraison: true, ...choix}
 }
 
 // 8. Le quartier de la commande, ou "inconnu" — une seule ligne avec find, ?. et ??
 function quartierDeLaCommande(liste, id) {
   // À compléter
+  return liste.find((commande) => commande.id === id)?.adresse?.quartier ?? "inconnu";
 }
 
 // 9. Le prix le plus élevé, avec Math.max et ...
 function prixLePlusEleve(liste) {
   // À compléter
+  return Math.max(...liste.map((el) => el.prix));
 }
 
 // ---------- Vérifications : ne pas modifier ----------
